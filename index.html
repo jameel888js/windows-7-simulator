@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Win7 Mobile Aero Edition (Parody Simulator)</title>
+  
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/taskbar.css" />
+  <link rel="stylesheet" href="css/start-menu.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+</head>
+<body>
+
+  <div id="screen-container">
+    <div id="simulator-viewport">
+
+      <div id="boot-screen" class="os-screen active">
+        <div class="boot-logo-container">
+          <div class="aero-orb-pulse">
+            <span class="orb-dot red"></span>
+            <span class="orb-dot green"></span>
+            <span class="orb-dot blue"></span>
+            <span class="orb-dot yellow"></span>
+          </div>
+          <div class="boot-text">Starting Windows...</div>
+        </div>
+      </div>
+
+      <div id="login-screen" class="os-screen">
+        <div class="login-box">
+          <div class="user-avatar-frame">
+            <div class="user-avatar">👤</div>
+          </div>
+          <div class="login-username" id="login-username-label">User</div>
+          <div class="login-input-row">
+            <input type="password" id="login-password" placeholder="Password" autocomplete="off" />
+            <button id="login-submit-btn" title="Log On">➔</button>
+          </div>
+          <div class="login-hint">Touch arrow or press Enter to login</div>
+        </div>
+        <div class="login-bottom-bar">
+          <button id="fullscreen-toggle-btn" class="aero-button-sm">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div id="desktop" class="os-screen">
+        <div id="desktop-icons" class="desktop-icon-grid"></div>
+
+        <div id="window-layer"></div>
+
+        <div id="start-menu" class="hidden">
+          <div class="start-menu-left">
+            <div class="start-menu-pinned" id="start-pinned-apps"></div>
+            <div class="start-menu-all-programs" id="start-all-programs">
+              <span>All Programs ▶</span>
+            </div>
+            <div class="start-search-box">
+              <input type="text" id="start-search-input" placeholder="Search programs and files" />
+            </div>
+          </div>
+          <div class="start-menu-right">
+            <div class="start-user-indicator">
+              <span class="start-avatar">👤</span>
+              <span class="start-user-name" id="menu-username-label">User</span>
+            </div>
+            <div class="start-link" data-app="explorer" data-path="C:/Users/User/Documents">Documents</div>
+            <div class="start-link" data-app="explorer" data-path="C:/Users/User/Pictures">Pictures</div>
+            <div class="start-link" data-app="explorer" data-path="C:">Computer</div>
+            <div class="start-divider"></div>
+            <div class="start-link" data-action="toggle-fullscreen">Full Screen Mode</div>
+            <div class="start-shutdown-panel">
+              <button id="btn-shutdown" class="shutdown-btn">Shut down</button>
+              <button id="btn-restart" class="restart-btn" title="Restart">↻</button>
+              <button id="btn-logoff" class="logoff-btn" title="Log Off">⏻</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="taskbar">
+          <div id="start-button" title="Start">
+            <div class="start-orb">
+              <div class="orb-inner"></div>
+            </div>
+          </div>
+          
+          <div id="taskbar-tasks"></div>
+
+          <div id="system-tray">
+            <span class="tray-icon" id="tray-net" title="Connected">📶</span>
+            <span class="tray-icon" id="tray-vol" title="Volume: 100%">🔊</span>
+            <span class="tray-icon" id="tray-bat" title="Battery">🔋</span>
+            <div class="tray-clock" id="tray-clock" title="Date & Time">
+              <div class="tray-time" id="clock-time">12:00 PM</div>
+              <div class="tray-date" id="clock-date">2026-08-28</div>
+            </div>
+            <div id="show-desktop-peek" title="Show Desktop"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shutdown-screen" class="os-screen">
+        <div class="shutdown-msg-container">
+          <div class="aero-spinner"></div>
+          <div id="shutdown-text">Shutting down...</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/filesystem.js"></script>
+  <script src="js/applications/notepad.js"></script>
+  <script src="js/applications/calculator.js"></script>
+  <script src="js/applications/paint.js"></script>
+  <script src="js/applications/explorer.js"></script>
+  <script src="js/window-manager.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/taskbar.js"></script>
+  <script src="js/start-menu.js"></script>
+</body>
+</html>

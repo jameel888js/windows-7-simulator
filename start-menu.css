@@ -1,0 +1,156 @@
+#start-menu {
+  position: absolute;
+  bottom: calc(var(--taskbar-height) + 2px);
+  left: 4px;
+  width: 380px;
+  height: 380px;
+  max-height: 80vh;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(135deg, rgba(20, 50, 80, 0.85) 0%, rgba(10, 25, 45, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 25px rgba(0,0,0,0.7);
+  display: flex;
+  z-index: 10001;
+  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.1, 0.9, 0.2, 1);
+  transform-origin: bottom left;
+}
+
+#start-menu.hidden {
+  opacity: 0;
+  transform: scale(0.92) translateY(20px);
+  pointer-events: none;
+}
+
+.start-menu-left {
+  flex: 1.2;
+  background: #ffffff;
+  margin: 6px 0 6px 6px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.start-menu-pinned {
+  flex: 1;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.start-app-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #111;
+  font-size: 12px;
+}
+
+.start-app-item:hover, .start-app-item:active {
+  background: #dbeefc;
+  outline: 1px solid #7eb4ea;
+}
+
+.start-menu-all-programs {
+  padding: 8px 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 11px;
+  font-weight: bold;
+  color: #2b5788;
+  cursor: pointer;
+}
+
+.start-search-box {
+  padding: 6px;
+  background: #f1f5fb;
+  border-top: 1px solid #d2dbe5;
+}
+
+.start-search-box input {
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 11px;
+  border: 1px solid #9bb5cf;
+  border-radius: 2px;
+  outline: none;
+  touch-action: auto;
+  user-select: text;
+}
+
+.start-menu-right {
+  flex: 1;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: white;
+}
+
+.start-user-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.start-avatar {
+  font-size: 24px;
+}
+
+.start-user-name {
+  font-weight: 600;
+  font-size: 13px;
+  text-shadow: 0 1px 2px #000;
+}
+
+.start-link {
+  font-size: 11.5px;
+  padding: 4px 6px;
+  border-radius: 3px;
+  cursor: pointer;
+  color: #dbeaff;
+}
+
+.start-link:hover, .start-link:active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.start-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 4px 0;
+}
+
+.start-shutdown-panel {
+  margin-top: auto;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.shutdown-btn {
+  flex: 1;
+  background: linear-gradient(to bottom, #3979b8, #184878);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 3px;
+  color: white;
+  padding: 5px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.restart-btn, .logoff-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}

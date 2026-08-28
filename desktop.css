@@ -1,0 +1,61 @@
+#desktop {
+  background: radial-gradient(circle at 50% 30%, #1e69a8 0%, #0c365d 65%, #04182b 100%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.desktop-icon-grid {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  bottom: calc(var(--taskbar-height) + 10px);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 12px 14px;
+  z-index: 10;
+}
+
+.desktop-icon {
+  width: 74px;
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, border 0.15s ease;
+  touch-action: none;
+}
+
+.desktop-icon:active, .desktop-icon.selected {
+  background: rgba(180, 220, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 6px rgba(135, 206, 250, 0.6);
+}
+
+.icon-graphic {
+  font-size: 32px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.icon-title {
+  color: #ffffff;
+  font-size: 11px;
+  margin-top: 4px;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  pointer-events: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
